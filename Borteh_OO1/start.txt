@@ -1,0 +1,38 @@
+BORTEH_OO1 - START THE APPLICATION (WINDOWS POWERSHELL)
+=======================================================
+
+Open PowerShell in the Borteh_OO1 project folder.
+Run the following in the SAME terminal window. It will ask for the PostgreSQL
+password without displaying it, check the connection settings, then launch the app.
+
+1) SET JAVA 21, MAVEN, AND POSTGRESQL CONNECTION
+------------------------------------------------
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
+$env:Path = "$env:JAVA_HOME\bin;C:\Tools\apache-maven-3.10.1\bin;$env:Path"
+$env:POS_DB_URL = "jdbc:postgresql://localhost:5432/retail_pos"
+$env:POS_DB_USER = "postgres"
+$secure = Read-Host "Enter PostgreSQL password" -AsSecureString
+$env:POS_DB_PASSWORD = (New-Object System.Net.NetworkCredential("", $secure)).Password
+
+2) VERIFY THE SETTINGS
+----------------------
+Write-Host "Java:"
+java -version
+Write-Host "Maven:"
+mvn -version
+Write-Host "Database URL: $env:POS_DB_URL"
+Write-Host "Database user: $env:POS_DB_USER"
+Write-Host "Password configured: $([bool]$env:POS_DB_PASSWORD)"
+
+3) COMPILE AND START BORTEH_OO1
+---------------------------------
+mvn clean compile exec:java
+
+IMPORTANT
+---------
+- Keep using the SAME PowerShell terminal for these steps.
+- Do not paste your real database password into this file or share screenshots
+  that reveal it. The secure prompt above hides the password as you type.
+- If your JDK or Maven folders are installed somewhere else, update the first
+  two paths to match your computer.
+- The PostgreSQL server must be running and the retail_pos database must exist.
